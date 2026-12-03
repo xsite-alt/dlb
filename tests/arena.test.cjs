@@ -1,0 +1,5 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),A=require('../src/arena');
+const items=Array.from({length:40},(_,i)=>({id:String(i),price:800*(1+i%4),name:{ru:String(i)}}));
+for(const mode of ['sealed','veto','risk'])for(const rounds of [3,5,7])test(`${mode} ${rounds} rounds`,()=>{for(let i=0;i<100;i++){let s=A.start(mode,items,rounds);assert.equal(new Set(s.deck.map(x=>x.id)).size,s.deck.length);for(let r=0;r<rounds;r++){assert.equal(A.move(s,{type:'choose',seat:'B',value:0}),s);assert.equal(A.move(s,{type:'choose',seat:'A',value:-1}),s);s=A.move(s,{type:'choose',seat:'A',value:mode==='sealed'?100:0});s=A.move(s,{type:'choose',seat:'B',value:mode==='sealed'?200:1});assert.equal(s.phase,'reveal');assert.ok(s.money.A>=0&&s.money.B>=0);s=A.move(s,{type:'next'});}assert.equal(s.phase,'done');assert.equal(s.history.length,rounds);}});
+test('sealed bid cannot exceed balance',()=>{let s=A.start('sealed',items);assert.equal(A.move(s,{type:'choose',seat:'A',value:12100}),s);});
+test('invalid settings',()=>assert.throws(()=>A.start('risk',items,0)));

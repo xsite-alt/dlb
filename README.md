@@ -1,17 +1,27 @@
-# Deadlock Minigames — Wave 1
-Based on the original uploaded archive, not the earlier Alpha (not available in this session). Original six modes and Firebase rooms retained.
+# Deadlock Minigames — Wave 3 + 4
+Combined update based on the Wave 2 archive. Existing modes and Chaos fix preserved. New team games are local hot-seat games, not online multiplayer.
 
-## Run
-Serve this folder over HTTP, e.g. `python -m http.server 8000`. Open `http://localhost:8000`. CDN access is needed. Run `node --test tests/*.test.cjs` for syntax and draft logic checks.
-
-## GitHub Pages
-Push files to main, select Settings → Pages → GitHub Actions. The included pages workflow runs tests before publishing. The existing Firebase cleanup workflow is retained; configure its secrets or disable it if not used.
-
-## Supabase accounts
-Create a project, enable email/password and email confirmation, set Site URL and permitted redirect URL to the deployed site URL, then fill `supabase-config.js` with the project URL and public publishable/anon key only. Never put a service role key in frontend files. `supabase/profiles.sql` is an optional initial profile schema with owner-only RLS; run once on a fresh database. Profile editing, social login, password recovery and migration of Firebase games are not implemented. The account page is optional and not connected to legacy game IDs. Auth flow requires live verification after configuration.
+## Deploy
+1. Extract archive and replace repository files at the root of main, including src, tests, supabase and .github. Preserve existing GitHub repository settings. Settings → Pages → GitHub Actions. The deployment workflow runs all Node tests before publishing.
+2. In Supabase SQL Editor run the entire updated `supabase/profiles.sql` (repeatable for the existing schema). This creates/updates owner-only profile fields and grants authenticated access. No need to recreate project or delete existing profiles.
+3. Authentication → URL Configuration: set Site URL and permitted Redirect URL to `https://xsite-alt.github.io/dlb/`. Enable email/password and confirmation as desired. `supabase-config.js` contains only public connection values from Wave 2; verify actual Project URL against Connect. Never place secret/service_role keys in the repository.
+4. After deployment, test signup, confirmation, sign-in, profile editing, logout and password recovery. Admin Tools → Run checks, check Supabase Auth, export JSON.
+5. Legacy Firebase rooms still use Firebase; preserve its settings. Disable the cleanup workflow if Firebase cleanup secrets are not set. Existing Firebase access rules are not audited here.
 
 ## Changes
-- Chaos supports mixed tier cards; filter changes no longer clear selected cards. Balance remains fixed-tier. Mixed rounds use tier=0 metadata and display actual item tiers in history. Both players should use the same version.
-- Three new themes, responsive styling, reduced motion.
-- Local diagnostic checks with JSON export; not a privileged admin panel.
-- Browser and live database testing not performed. Existing Firebase security rules not audited; hidden cards are not guaranteed private in existing online rooms. Team play and new mini-games deferred.
+- Original six modes plus Wave 2's three arena modes retained.
+- Four additional hot-seat games: team draft, team auction, black market and sabotage. 1v1, 2v2, 3v3; 3/5/7 rounds, multiple tiers, configurable common budget for economic games. A small tier pool may not contain enough unique items; select more tiers or fewer rounds. Scoring is item-price based, not Deadlock combat simulation. Sabotage rewards the team with lower received value.
+- New team modes save the active match and settings in browser local storage, allow replay, and save up to 100 completed matches. Local storage can be cleared by the browser; it is not account sync or anti-cheat. Hidden items and bids are hidden in UI only, not from browser developer tools.
+- Search and filter the home game list; team scoreboard and turn indicator; responsive layout; 16 themes including Ember and Moon.
+- Profile adds bio and favorite hero, visible to the owner only. Updated SQL required.
+- Diagnostics: 53 logical checks (17 existing + 36 team combinations), separate Supabase Auth reachability check, counts of browser runtime/resource errors and JSON export. No privileged admin access; reachability does not prove RLS or sign-in works.
+- Automated tests: `node --test tests/*.test.cjs` (58 passing in development environment; 900 legacy arena + 720 team simulations). Includes real bundled catalog compatibility. Inline JS and modules syntax checked. Browser navigation attempted but local HTTP was blocked by environment policy. No live Supabase or Firebase verification.
+
+## Manual acceptance checklist
+- Recheck mixed tiers in Chaos; old online rooms with two browsers.
+- Finish each new mode, test 2v2 and 3v3, refresh during a turn, check history and replay, insufficient funds and tier selection.
+- Verify all themes and mobile layout; run diagnostics and send exported JSON.
+- Check signup and profile after migration, including bio and favorite hero.
+
+## Not implemented
+Full Firebase-to-Supabase room migration, online 2v2/3v3, tournaments, friends, global leaderboards, social login, privileged admin panel. Do not treat this release as production-security audited.
