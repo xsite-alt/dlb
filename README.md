@@ -32,3 +32,10 @@ New home layout, profile banner, hero portrait and selection, local team history
 
 ## Wave 6 — Polished Core
 Compact hub and profile, 12 original SVG emblems. Team draft and auction are variants of their original games; legacy hashes remain supported. Team games still run on one device, with their existing rules. No database migration. Run `node --test tests/*.test.cjs` (61 tests). Browser visual and live database checks remain manual.
+
+### Wave 7 — Flexible Lobby
+- Local team modes: 1–10 rounds, 2–4 choices (except auction), custom team and player names, budgets from 100 to 100000 in increments of 100. Catalog size limits are validated before start.
+- Arena modes: 1–10 rounds. Classic draft and auction settings persist locally.
+- Profile: cancel restores last loaded/saved fields, nickname length and hero selection validation.
+- Admin Tools: search, failures-only filter, recent event log, correct report version, two extra lobby checks.
+- No SQL change. Team modes still share one device; existing Firebase online modes unchanged.
