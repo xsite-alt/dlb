@@ -1,0 +1,16 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');const O=require('../src/online8.js');
+const sql=fs.readFileSync(path.join(__dirname,'../supabase/wave8.sql'),'utf8');
+const social=fs.readFileSync(path.join(__dirname,'../supabase/wave8-social.sql'),'utf8');
+test('11 supported network variants',()=>{assert.equal(Object.keys(O.modes).length,11);for(const m of Object.keys(O.modes))assert.ok(sql.includes("'"+m+"'"));});
+test('Invitation normalization',()=>assert.equal(O.normalizeCode(' ab '),'AB'));
+test('Invitation syntax rejects weak or malformed code',()=>{assert.ok(O.validCode('a'.repeat(32)));for(const c of ['ABC','G'.repeat(32),'../../','a'.repeat(33)])assert.equal(O.validCode(c),false);});
+test('Default config isolated',()=>{const a=O.defaultConfig();a.tiers.pop();assert.equal(O.defaultConfig().tiers.length,4);});
+test('Tier selection cannot remove last tier',()=>assert.deepEqual(O.toggleTier([2],2),[2]));
+test('Tier selection toggles and sorts',()=>assert.deepEqual(O.toggleTier(O.toggleTier([4],1),4),[1]));
+test('Catalog packing strips arbitrary properties and excludes invalid prices',()=>assert.deepEqual(O.packDeck([{id:3,name:{ru:'X'},price:800,secret:'bad'},{id:4,name:{ru:'Y'},price:99}]),[{id:'3',name:'X',price:800}]));
+test('Catalog packing enforces cap',()=>assert.equal(O.packDeck(Array.from({length:710},(_,i)=>({id:i,name:{ru:'X'},price:800}))).length,700));
+test('Turn rotation supports 2 through 6 players',()=>{for(let n=2;n<=6;n++){const members=Array.from({length:n},(_,i)=>({id:i}));for(let k=0;k<50;k++)assert.equal(O.current({phase:'play',members,state:{step:k}}).id,k%n);}});
+test('Veto follows alternating ban/pick seats',()=>{const members=[{id:0},{id:1},{id:2}];assert.deepEqual(Array.from({length:6},(_,step)=>O.current({mode:'veto',phase:'play',members,state:{step}}).id),[0,1,1,2,2,0]);});
+test('Lobby and completed game have no turn',()=>{assert.equal(O.current(null),null);assert.equal(O.current({phase:'done'}),null);});
+test('Static migration guards: private room rows and pending data omitted (not a DB execution test)',()=>{assert.match(sql,/revoke all on public\.dl8_rooms from public, anon, authenticated/);assert.match(sql,/for update;/);assert.match(sql,/st-'deck'-'pending'-'answers'/);assert.match(sql,/revoke all on function public\.dl8_action\(text,jsonb\) from public,anon/);});
+test('Static social guards: private friendship and invite rows; owner media folder (not RLS execution)',()=>{assert.match(social,/revoke all on public\.dl8_friends,public\.dl8_presence/);assert.match(social,/revoke all on public\.dl8_invites/);assert.match(social,/storage\.foldername\(name\)\)\[1\]=auth\.uid\(\)::text/);});

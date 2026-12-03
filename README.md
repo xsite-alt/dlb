@@ -39,3 +39,6 @@ Compact hub and profile, 12 original SVG emblems. Team draft and auction are var
 - Profile: cancel restores last loaded/saved fields, nickname length and hero selection validation.
 - Admin Tools: search, failures-only filter, recent event log, correct report version, two extra lobby checks.
 - No SQL change. Team modes still share one device; existing Firebase online modes unchanged.
+
+## Wave 8 — The Crossroads
+See [WAVE8-RU.md](WAVE8-RU.md) for install, supported online variants, limitations and test instructions. The legacy Firebase modes remain available.

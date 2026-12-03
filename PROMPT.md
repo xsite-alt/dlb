@@ -74,3 +74,6 @@
 
 ## Идеи на потом
 «Дуэль-рулетка» (случайный набор предметов на двоих по одному тиру), «Зеркальный билд» (соперник копирует твою сборку героя), ссылка-приглашение для драфта, вопрос и раздел правил для «Рулетки героев».
+
+## Wave 8
+See WAVE8-RU.md. New Supabase RPC-based network club, profile media, progress, friends, invitations and diagnostics. Do not claim SQL integration is validated until tested against Supabase.
