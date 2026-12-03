@@ -25,3 +25,7 @@ Combined update based on the Wave 2 archive. Existing modes and Chaos fix preser
 
 ## Not implemented
 Full Firebase-to-Supabase room migration, online 2v2/3v3, tournaments, friends, global leaderboards, social login, privileged admin panel. Do not treat this release as production-security audited.
+
+
+## Wave 5 — Hideout
+New home layout, profile banner, hero portrait and selection, local team history metrics, redesigned theme-aware UI. No new SQL required beyond Wave 3–4. Profile metrics are device-local, not account statistics. Firebase online modes unchanged.
