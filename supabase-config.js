@@ -1,2 +1,4 @@
-// Only public publishable/anon key. Never put a service_role key here.
-window.DEADLOCK_SUPABASE = {url:'', key:''};
+window.DEADLOCK_SUPABASE = {
+    url: 'https://nyxxcvldlooemdoexisv.supabase.co',
+    key: 'sb_publishable_ZpURq4UctdIkEXmBV5_fIg_H55LLYpH'
+};
