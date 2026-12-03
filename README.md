@@ -29,3 +29,6 @@ Full Firebase-to-Supabase room migration, online 2v2/3v3, tournaments, friends, 
 
 ## Wave 5 — Hideout
 New home layout, profile banner, hero portrait and selection, local team history metrics, redesigned theme-aware UI. No new SQL required beyond Wave 3–4. Profile metrics are device-local, not account statistics. Firebase online modes unchanged.
+
+## Wave 6 — Polished Core
+Compact hub and profile, 12 original SVG emblems. Team draft and auction are variants of their original games; legacy hashes remain supported. Team games still run on one device, with their existing rules. No database migration. Run `node --test tests/*.test.cjs` (61 tests). Browser visual and live database checks remain manual.

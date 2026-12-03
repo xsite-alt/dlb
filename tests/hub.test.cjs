@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),hub=require('../src/hub.js');
+for(const [base,team] of [['draft','teamdraft'],['auction','teamauction']])test(base+' variant',()=>{assert.equal(hub.parent(team),base);assert.equal(hub.variant(base),team);assert.equal(hub.visible(team,'all'),false);assert.equal(hub.visible(base,'team'),true);assert.equal(hub.visible(base,'solo'),false)});
+test('filters',()=>{assert.equal(hub.visible('guess','solo'),true);assert.equal(hub.visible('guess','team'),false);assert.equal(hub.visible('market','team'),true);assert.equal(hub.visible('sabotage','all'),true)});
